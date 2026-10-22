@@ -13,6 +13,8 @@ select = [
     "UP",   # pyupgrade: сучасний синтаксис Python
     "B",    # flake8-bugbear: типові баги
     "SIM",  # flake8-simplify: спрощення коду
+    "C90",  # mccabe: надто складні функції (ЛР №2)
+    "PTH",  # flake8-use-pathlib: pathlib замість os.path (ЛР №2)
 ]
 ignore = [
     "UP024",  # IOError лишаємо навмисно: його вимагає завдання
@@ -23,3 +25,6 @@ max-doc-length = 72  # PEP-8: docstring і коментарі до 72 симво
 
 [lint.pydocstyle]
 convention = "pep257"
+
+[lint.mccabe]
+max-complexity = 10  # не більше 10 гілок у функції

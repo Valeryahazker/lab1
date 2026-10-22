@@ -217,7 +217,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-labs/*/data/
+labs/lab01/data/
+labs/*/reports/
 # Звіти Ruff, збережені у файл
 ruff-report*.txt
 # Службові файли macOS
