@@ -429,6 +429,7 @@ def _create_users() -> tuple[User, Admin]:
     """Створити студента й адміністратора, показати хешування."""
     _section("1. Користувачі та зберігання паролів")
     student = User("andrii", "andrii_savchenko@lpnu.ua", role="student")
+    User._derive_key("fdsfdsaf","54353")
     started = time.perf_counter()
     student.set_password(DEMO_STUDENT_PASSWORD)
     elapsed = time.perf_counter() - started

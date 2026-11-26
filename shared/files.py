@@ -1,0 +1,35 @@
+"""Безпечне читання файлів, спільне для всіх лабораторних робіт."""
+
+import json
+from pathlib import Path
+
+
+class DataFileError(Exception):
+    """Файл не вдалося прочитати або розібрати."""
+
+
+def read_text(path: Path) -> str:
+    """Прочитати текстовий файл UTF-8; помилки дають DataFileError."""
+    try:
+        with path.open(encoding="utf-8") as file:
+            return file.read()
+    except FileNotFoundError:
+        reason = "файл не знайдено"
+    except IsADirectoryError:
+        reason = "це папка, а не файл"
+    except PermissionError:
+        reason = "немає прав на читання"
+    except UnicodeDecodeError:
+        reason = "файл не в кодуванні UTF-8"
+    except OSError as error:
+        reason = error.strerror or "помилка читання"
+    raise DataFileError(f"{path.name}: {reason}")
+
+
+def read_json(path: Path) -> object:
+    """Прочитати JSON-файл; некоректний JSON - DataFileError."""
+    try:
+        return json.loads(read_text(path))
+    except json.JSONDecodeError as error:
+        message = f"{path.name}: некоректний JSON, рядок {error.lineno}"
+        raise DataFileError(message) from None

@@ -13,12 +13,18 @@ pip install -r requirements.txt
 
 python -m labs.lab01.main        # усі завдання ЛР №1
 python -m labs.lab02.main demo   # ЛР №2, Завдання 1
-python -m labs.lab02.main analyze --activity-log labs/lab02/data/data_v07/user_activity.csv --after-hours
+python -m labs.lab02.main analyze --activity-log labs/lab02/data/data_v07/activity.csv --after-hours
+python -m labs.lab03.seed        # ЛР №3: база і початкові дані
+uvicorn labs.lab03.main:app --reload --host 127.0.0.1 --port 8000
+python -m labs.lab04.main --cve CVE-2099-10001 --input labs/lab04/data/nvd_sample.json
+python -m pytest labs/lab04/tests -q   # тести ЛР №4
 ```
 
 Команди запускаються з кореня репозиторію: так Python бачить пакети
-`labs` і `shared` без правки `sys.path`. Подробиці про ЛР №2 у
-`labs/lab02/README.md`.
+`labs` і `shared` без правки `sys.path`. Для ЛР №3 потрібен Python 3.10
+або новіший, для ЛР №4 - 3.12 або новіший. Подробиці в README кожної
+роботи (`labs/lab02/README.md`, `labs/lab03/README.md`,
+`labs/lab04/README.md`).
 
 ## Перевірка стилю (Ruff)
 
@@ -35,6 +41,7 @@ ruff format .          # форматування
 
 ```
 shared/student.py        дані студента (ПІБ, група, варіант 1-15)
+shared/files.py          безпечне читання текстових і JSON-файлів
 labs/lab01/              ЛР №1: паролі, контроль доступу, хешування
 labs/lab01/data/         users.csv і log.json (створюються під час
                          запуску, у git не потрапляють)
@@ -42,4 +49,9 @@ labs/lab02/              ЛР №2: ООП-модель користувача �
                          аудиту активності (варіант 7)
 labs/lab02/data/         вхідні дані з lab2_data.zip
 labs/lab02/reports/      звіти утиліти (у git не потрапляють)
+labs/lab03/              ЛР №3: Web API на FastAPI і SQLite
+labs/lab03/data/         seed.json (у git) і lab3.sqlite3 (не в git)
+labs/lab04/              ЛР №4: клієнт NVD API, аналіз CVSS v3.1
+                         і тести pytest
+labs/lab04/data/         синтетична відповідь NVD для запуску без мережі
 ```
