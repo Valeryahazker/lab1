@@ -1,4 +1,4 @@
-"""Безпечне читання файлів, спільне для всіх лабораторних робіт."""
+"""Безпечне читання та запис файлів для всіх лабораторних робіт."""
 
 import json
 from pathlib import Path
@@ -33,3 +33,22 @@ def read_json(path: Path) -> object:
     except json.JSONDecodeError as error:
         message = f"{path.name}: некоректний JSON, рядок {error.lineno}"
         raise DataFileError(message) from None
+
+
+def write_new_text(path: Path, text: str) -> None:
+    """Створити новий файл UTF-8 з текстом; наявний файл не змінюється.
+
+    Режим "x" відмовляє, якщо файл уже існує, тож попередні результати
+    не перезаписуються. Помилки запису дають DataFileError.
+    """
+    try:
+        with path.open("x", encoding="utf-8", newline="") as file:
+            file.write(text)
+        return
+    except FileExistsError:
+        reason = "файл уже існує"
+    except PermissionError:
+        reason = "немає прав на запис"
+    except OSError as error:
+        reason = error.strerror or "помилка запису"
+    raise DataFileError(f"{path.name}: {reason}")
